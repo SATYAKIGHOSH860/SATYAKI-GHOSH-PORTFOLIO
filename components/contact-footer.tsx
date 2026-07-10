@@ -13,11 +13,11 @@ interface SocialLink {
 
 /** Builds the social row from whatever links exist in profile.json. */
 export function socialLinks(profile: Profile): SocialLink[] {
-  return [
-    profile.github ? { type: "github" as const, href: profile.github, label: "GitHub" } : null,
-    profile.linkedin ? { type: "linkedin" as const, href: profile.linkedin, label: "LinkedIn" } : null,
-    profile.hackerrank ? { type: "code" as const, href: profile.hackerrank, label: "HackerRank" } : null,
-  ].filter((s): s is SocialLink => s !== null);
+  const links: SocialLink[] = [];
+  if (profile.github) links.push({ type: "github", href: profile.github, label: "GitHub" });
+  if (profile.linkedin) links.push({ type: "linkedin", href: profile.linkedin, label: "LinkedIn" });
+  if (profile.hackerrank) links.push({ type: "code", href: profile.hackerrank, label: "HackerRank" });
+  return links;
 }
 
 /** 44px hairline icon circle used on dark bands. */
