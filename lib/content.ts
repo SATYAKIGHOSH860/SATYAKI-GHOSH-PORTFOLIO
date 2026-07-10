@@ -40,7 +40,7 @@ function readCollection<T extends { order?: number }>(dir: string): T[] {
     .filter((f) => f.endsWith(".md"))
     .map((f) => {
       const { data, content } = matter(fs.readFileSync(path.join(full, f), "utf8"));
-      return { ...data, highlights: parseBullets(content) } as T;
+      return { ...data, highlights: parseBullets(content) } as unknown as T;
     })
     .sort(byOrder);
 }
