@@ -1,9 +1,0 @@
-# Drop experience .md files here — the Experience section appears automatically.
-# Frontmatter shape:
-# ---
-# role: "ML Engineering Intern"
-# company: "Company Name"
-# period: "Jun 2026 – Aug 2026"
-# detail: "Optional one-line note"
-# order: 1
-# ---

@@ -1,67 +1,31 @@
-# Satyaki — AI/ML Portfolio
+# Satyaki Ghosh — AI Engineer Portfolio
 
-Single-page, **content-driven** portfolio built with Next.js (App Router),
-TypeScript, and Tailwind CSS. Every section reads from the [`/content`](content/)
-directory at build time — update the site by editing content files only, never
-component code. See **[CONTENT_GUIDE.md](CONTENT_GUIDE.md)**.
+A responsive portfolio built with Vite. The site reads the newest PDF or DOCX in [`cv/`](cv/) on every build, extracts its content, and publishes that file as the downloadable CV.
 
-## Quick start
+## Run locally
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
+npm run dev
 ```
 
-```bash
-npm run build      # production build
-npm run lint       # eslint (next/core-web-vitals)
-```
+## Update the portfolio
 
-## Deploy on Vercel (free)
+1. Put your updated text-based PDF or DOCX in `cv/`. Remove older CVs if possible.
+2. Use clear section headings: **Summary**, **Skills**, **Experience**, **Projects**, **Education**, **Certifications**. See [`cv/README.md`](cv/README.md).
+3. Commit and push to the GitHub repository. Vercel automatically rebuilds when the connected branch changes. The build picks the newest CV, updates the page, and makes it available from the **Resume** button.
 
-1. Push this folder to a GitHub repository.
-2. Go to [vercel.com](https://vercel.com) → **Add New Project** → import the repo.
-3. Framework is auto-detected (Next.js) — click **Deploy**. You get a free
-   `*.vercel.app` URL immediately; add a custom domain later if you like.
-4. (Recommended) In Vercel → Project → Settings → Environment Variables, set
-   `NEXT_PUBLIC_SITE_URL` to your live URL (e.g. `https://satyaki.vercel.app`)
-   so metadata, sitemap, and robots use the real domain. Redeploy after setting.
+The parser extracts information already present in the CV. It does not invent experience or projects. Review the first deployment after changing your CV layout; highly designed resumes and scanned PDFs may not extract cleanly. A DOCX or text-based, single-column PDF works best.
 
-From then on, **any commit to `/content` auto-redeploys the live site** — edit
-from GitHub's web editor (works on a phone) and the change is live in under a
-minute. No rebuilding, no code changes.
+## Deploy on Vercel
 
-## Project structure
+Import the GitHub repository into Vercel as a new project. Choose the free **Hobby** plan, leave the framework as Vite, and deploy. The repository includes `vercel.json` with the build and output settings. Subsequent pushes to the production branch trigger automatic deployments.
 
-```
-app/
-  layout.tsx        # fonts (next/font: Inter + JetBrains Mono), metadata, skip link
-  page.tsx          # section composition only — zero hardcoded content
-  globals.css       # Tailwind + smooth scroll + focus/selection styles
-  icon.svg          # favicon (teal accent square)
-  sitemap.ts, robots.ts
-components/         # reusable UI — renders content shapes, never content
-  nav-bar.tsx       # sticky nav, scroll-spy, hamburger <768px ("use client")
-  hero-dark.tsx     # dark hero + terminal accent
-  section.tsx, section-heading.tsx
-  project-card.tsx  # 16:9 screenshot slot with clean placeholder fallback
-  certificate-card.tsx, timeline-item.tsx
-  content-cards.tsx # AboutCard + StatusCard
-  pills.tsx         # SkillPill + Tag
-  contact-footer.tsx, button-link.tsx, brand-mark.tsx, icon.tsx
-content/            # ← THE single source of truth (see CONTENT_GUIDE.md)
-lib/
-  content.ts        # fs + gray-matter loaders (build-time)
-  types.ts          # content shapes
-public/
-  resume.pdf        # served at /resume.pdf (Resume buttons link here)
-  projects/         # project screenshots go here
-```
+No paid service, API key, or server is needed for the CV workflow. Vercel's free plan has usage limits; see Vercel's current plan terms.
 
-## Design system
+## Structure
 
-Tokens (colors, type scale, radii, shadows) live in `tailwind.config.ts` and
-follow the Satyaki design system: one teal accent (`#14B8A6`, one filled CTA
-per screen), Inter with hierarchy by size/weight, flat 1px-hairline cards
-(shadow on hover only), dark `#0D0F12` hero/contact bookends, teal `[ ]`
-bracket eyebrows, 4/8/12px radii. Don't add accent colors.
+- `cv/` — source CV files (commit these to Git)
+- `scripts/sync-cv.mjs` — build-time extraction and CV copying
+- `src/generated.json` — generated portfolio data
+- `src/main.js` and `src/style.css` — portfolio UI
